@@ -16,5 +16,5 @@ export CODECOV_URL=
 export CODECOV_VERSION=
 export CODECOV_WRAPPER_VERSION=
 
-env | grep -i "CODECOV_" | grep -iv "CODECOV_TOKEN" | sed -e 's/^/export /' > ./codecov_envs
+env | grep -i "CODECOV_" | grep -iv "CODECOV_TOKEN" | sed -e 's/^/export /' >> ./codecov_envs
 cat ./codecov_envs
