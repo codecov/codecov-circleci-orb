@@ -1,3 +1,4 @@
+import json
 import os
 import re
 import shutil
@@ -42,6 +43,8 @@ def _write_set_codecov_envs():
     ]
     for suffix in suffixes:
         lines.append(f'export CODECOV_{suffix}="${{CODECOV_{suffix}:-}}"')
+    with open('package.json', 'r') as f:
+        lines.append(f'export CODECOV_EXTENSION_VERSION={json.load(f)["version"]}')
     lines.extend([
         '',
         'env | grep -i "CODECOV_" | grep -iv "CODECOV_TOKEN" | sed -e \'s/^/export /\' > ./codecov_envs',

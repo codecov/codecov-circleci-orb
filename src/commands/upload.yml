@@ -200,6 +200,7 @@ steps:
         CODECOV_ENTERPRISE_URL: << parameters.enterprise_url >>
         CODECOV_ENV: << parameters.env >>
         CODECOV_EXCLUDES: << parameters.excludes >>
+        CODECOV_EXTENSION_NAME: circleci-orb
         CODECOV_FAIL_ON_ERROR: << parameters.fail_on_error >>
         CODECOV_FILES: << parameters.files >>
         CODECOV_FLAGS: << parameters.flags >>
